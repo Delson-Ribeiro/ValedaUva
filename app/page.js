@@ -1,66 +1,54 @@
-import Image from "next/image";
-import styles from "./page.module.css";
+'use client';
+
+import Link from 'next/link';
+import ProductCard from '@/components/ProductCard';
+import { useCart } from '@/context/CartContext';
+import products from '@/data/products';
 
 export default function Home() {
+  const { showToast } = useCart();
+  const featured = products.filter(p => p.feat);
+  const promo = products.filter(p => p.promo);
+
   return (
-    <div className={styles.page}>
-      <main className={styles.main}>
-        <Image
-          className={styles.logo}
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className={styles.intro}>
-          <h1>To get started, edit the page.js file.</h1>
-          <p>
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
+    <>
+      <div className="hero">
+        <div className="hero-content">
+          <div className="eyebrow">🍾 Seleção Premium 2026</div>
+          <h1>Vinhos & Espumantes do Vale da Uva</h1>
+          <p>Curadoria especial de frisantes, espumantes e sucos artesanais. Qualidade que você sente no primeiro gole.</p>
+          <div className="hero-btns">
+            <Link href="/produtos" className="btn-w">Ver Todos os Produtos</Link>
+            <a href="#feat" className="btn-g">Destaques ↓</a>
+          </div>
         </div>
-        <div className={styles.ctas}>
-          <a
-            className={styles.primary}
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className={styles.logo}
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className={styles.secondary}
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+      </div>
+
+      <div className="section" id="feat">
+        <h2 className="sec-title">🍇 Destaques da Semana</h2>
+        <p className="sec-sub">Escolhas dos nossos sommeliers para esta temporada</p>
+        <div className="products-grid">
+          {featured.map(p => <ProductCard key={p.id} product={p} />)}
         </div>
-      </main>
-    </div>
+      </div>
+
+      <div className="promo-wrap">
+        <div className="promo-banner">
+          <div className="promo-text">
+            <h2>🎉 Oferta Especial</h2>
+            <p>Use o cupom e ganhe <strong>15% de desconto</strong> em compras acima de R$ 100,00</p>
+          </div>
+          <div className="coupon" onClick={() => showToast('Cupom UVAS15 copiado! 📋')}>UVAS15</div>
+        </div>
+      </div>
+
+      <div className="section">
+        <h2 className="sec-title">🔥 Promoções Imperdíveis</h2>
+        <p className="sec-sub">Preços especiais por tempo limitado</p>
+        <div className="products-grid">
+          {promo.map(p => <ProductCard key={p.id} product={p} />)}
+        </div>
+      </div>
+    </>
   );
 }
